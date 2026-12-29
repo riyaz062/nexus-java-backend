@@ -1,0 +1,10 @@
+groups:
+- name: nexus
+  rules:
+    - alert: ServiceUnavailable
+      expr: up{job="nexus"} == 0
+      for: 30s
+    - alert: UnbalancedJournal
+      expr: nexus_audit_errors > 0
+    - alert: FailedDelivery
+      expr: increase(nexus_quarantined_total[5m]) > 0

@@ -1,0 +1,138 @@
+{
+  "title": "Nexus • Checkout",
+  "uid": "nexus",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "Service health",
+      "type": "timeseries",
+      "id": 1,
+      "datasource": {
+        "uid": "prom",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up"
+        }
+      ]
+    },
+    {
+      "title": "Saga transitions / min",
+      "type": "timeseries",
+      "id": 2,
+      "datasource": {
+        "uid": "prom",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(event)(increase(nexus_transitions_total[1m]))"
+        }
+      ]
+    },
+    {
+      "title": "Audit errors",
+      "type": "timeseries",
+      "id": 3,
+      "datasource": {
+        "uid": "prom",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "nexus_audit_errors"
+        }
+      ]
+    },
+    {
+      "title": "Database connections",
+      "type": "timeseries",
+      "id": 4,
+      "datasource": {
+        "uid": "prom",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(service)(hikaricp_connections_active)"
+        }
+      ]
+    },
+    {
+      "title": "Pending outbox",
+      "type": "timeseries",
+      "id": 5,
+      "datasource": {
+        "uid": "prom",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "nexus_pending"
+        }
+      ]
+    },
+    {
+      "title": "HTTP requests / s",
+      "type": "timeseries",
+      "id": 6,
+      "datasource": {
+        "uid": "prom",
+        "type": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by(service)(rate(http_server_requests_seconds_count[1m]))"
+        }
+      ]
+    }
+  ]
+}

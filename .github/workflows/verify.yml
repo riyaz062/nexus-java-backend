@@ -1,0 +1,44 @@
+name: Nexus verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sh gradlew test --max-workers=2
+      - run: sh start.sh
+      - run: node tests/e2e.mjs
+      - run: node tests/e2e.mjs --delay
+      - run: node tests/e2e.mjs --mid-debit
+      - run: node tests/e2e.mjs --crash
+      - working-directory: ui
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-verification
+          path: |
+            backend/build/reports/tests
+            .local/*.png
+            backend/build/libs/app.jar
+            gateway/build/libs/app.jar
+            ui/dist
+      - if: failure()
+        run: docker compose logs --tail=70
+      - if: always()
+        run: docker compose down

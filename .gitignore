@@ -1,0 +1,13 @@
+**/build/
+.gradle/
+**/node_modules/
+ui/dist/
+.env
+*.log
+.local/
+.idea/
+*.class
+*.jfr
+/Nexus-*.zip
+
+**/bin/

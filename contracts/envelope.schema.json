@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nexus checkout v1",
+  "type": "object",
+  "required": [
+    "messageId",
+    "orderId",
+    "causeId",
+    "source",
+    "type",
+    "seq",
+    "tenantId",
+    "schemaVersion",
+    "policyVersion",
+    "traceparent",
+    "payload",
+    "occurredAt"
+  ],
+  "properties": {
+    "messageId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "orderId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "causeId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "source": {
+      "enum": [
+        "order",
+        "inventory",
+        "payment",
+        "notification"
+      ]
+    },
+    "tenantId": {
+      "const": "demo"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "policyVersion": {
+      "const": "checkout-1"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "traceparent": {
+      "type": "string",
+      "pattern": "^00-[a-f0-9]{32}-[a-f0-9]{16}-01$"
+    },
+    "type": {
+      "enum": [
+        "OrderAccepted",
+        "ReservationAccepted",
+        "DebitAccepted",
+        "CancellationStarted",
+        "ReversalAccepted",
+        "StepRetried",
+        "ReviewRequired",
+        "ReviewResumed",
+        "LateResultObserved",
+        "OrderConfirmed",
+        "OrderCancelled",
+        "ReserveStock",
+        "AllocateStock",
+        "ReleaseStock",
+        "StockReserved",
+        "StockRejected",
+        "StockAllocated",
+        "AllocationRejected",
+        "StockReleased",
+        "InventoryConflict",
+        "DebitWallet",
+        "ReverseDebit",
+        "WalletDebited",
+        "DebitDeclined",
+        "DebitReversed",
+        "PaymentConflict",
+        "ReceiptCreated"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}
